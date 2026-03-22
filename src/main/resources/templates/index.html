@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Library Management System — Admin Dashboard for managing books, users, and transactions.">
+    <title>Library Management System — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>LibraryMS</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="books" id="nav-books">
+                <i class="fas fa-book"></i>
+                <span>Books</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users" id="nav-users">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="admin-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <div class="top-bar-actions">
+                <div class="search-box" id="globalSearch">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search books, users..." id="searchInput">
+                </div>
+            </div>
+        </header>
+
+        <!-- Pages Container -->
+        <div class="content-area">
+            <!-- ==================== DASHBOARD PAGE ==================== -->
+            <section class="page active" id="page-dashboard">
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card stat-card--books">
+                        <div class="stat-card__icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-card__info">
+                            <span class="stat-card__value" id="statTotalBooks">0</span>
+                            <span class="stat-card__label">Total Books</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--available">
+                        <div class="stat-card__icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-card__info">
+                            <span class="stat-card__value" id="statAvailable">0</span>
+                            <span class="stat-card__label">Available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--borrowed">
+                        <div class="stat-card__icon"><i class="fas fa-hand-holding"></i></div>
+                        <div class="stat-card__info">
+                            <span class="stat-card__value" id="statBorrowed">0</span>
+                            <span class="stat-card__label">Borrowed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--users">
+                        <div class="stat-card__icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-card__info">
+                            <span class="stat-card__value" id="statTotalUsers">0</span>
+                            <span class="stat-card__label">Total Users</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card" id="recentActivityCard">
+                        <div class="card__header">
+                            <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+                        </div>
+                        <div class="card__body" id="recentActivity">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                    <div class="card" id="overdueCard">
+                        <div class="card__header">
+                            <h2><i class="fas fa-exclamation-triangle"></i> Overdue Books</h2>
+                        </div>
+                        <div class="card__body" id="overdueList">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                    <div class="card" id="topBooksCard">
+                        <div class="card__header">
+                            <h2><i class="fas fa-trophy"></i> Most Borrowed</h2>
+                        </div>
+                        <div class="card__body" id="topBooksList">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                    <div class="card" id="categoryCard">
+                        <div class="card__header">
+                            <h2><i class="fas fa-tags"></i> Books by Category</h2>
+                        </div>
+                        <div class="card__body" id="categoryList">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== BOOKS PAGE ==================== -->
+            <section class="page" id="page-books">
+                <div class="page-actions">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-category="" id="filterAll">All</button>
+                        <button class="filter-btn" data-category="Fiction" id="filterFiction">Fiction</button>
+                        <button class="filter-btn" data-category="Science" id="filterScience">Science</button>
+                        <button class="filter-btn" data-category="History" id="filterHistory">History</button>
+                        <button class="filter-btn" data-category="Technology" id="filterTech">Technology</button>
+                    </div>
+                    <button class="btn btn--primary" id="addBookBtn">
+                        <i class="fas fa-plus"></i> Add Book
+                    </button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table" id="booksTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>ISBN</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTableBody">
+                            <tr><td colspan="7" class="loading-row"><div class="loader"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== USERS PAGE ==================== -->
+            <section class="page" id="page-users">
+                <div class="page-actions">
+                    <div></div>
+                    <button class="btn btn--primary" id="addUserBtn">
+                        <i class="fas fa-user-plus"></i> Add User
+                    </button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="6" class="loading-row"><div class="loader"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== TRANSACTIONS PAGE ==================== -->
+            <section class="page" id="page-transactions">
+                <div class="page-actions">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-txfilter="all" id="txFilterAll">All Records</button>
+                        <button class="filter-btn" data-txfilter="active" id="txFilterActive">Active</button>
+                        <button class="filter-btn" data-txfilter="overdue" id="txFilterOverdue">Overdue</button>
+                    </div>
+                    <button class="btn btn--primary" id="issueBookBtn">
+                        <i class="fas fa-hand-holding"></i> Issue Book
+                    </button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table" id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Book</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Fine</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <tr><td colspan="8" class="loading-row"><div class="loader"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Book Modal -->
+    <div class="modal-overlay" id="bookModal">
+        <div class="modal">
+            <div class="modal__header">
+                <h2 id="bookModalTitle">Add Book</h2>
+                <button class="modal__close" id="closeBookModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="modal__form" id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="form-group">
+                    <label for="bookTitle">Title *</label>
+                    <input type="text" id="bookTitle" required placeholder="Enter book title">
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author *</label>
+                    <input type="text" id="bookAuthor" required placeholder="Enter author name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookCategory">Category *</label>
+                        <select id="bookCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookIsbn">ISBN</label>
+                        <input type="text" id="bookIsbn" placeholder="978-XXXXXXXXXX">
+                    </div>
+                </div>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--ghost" id="cancelBookModal">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="saveBookBtn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal">
+            <div class="modal__header">
+                <h2 id="userModalTitle">Add User</h2>
+                <button class="modal__close" id="closeUserModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="modal__form" id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="userName">Name *</label>
+                    <input type="text" id="userName" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email *</label>
+                    <input type="email" id="userEmail" required placeholder="user@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="userPhone">Phone</label>
+                    <input type="text" id="userPhone" placeholder="10-digit phone number">
+                </div>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--ghost" id="cancelUserModal">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="saveUserBtn">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Issue Book Modal -->
+    <div class="modal-overlay" id="issueModal">
+        <div class="modal">
+            <div class="modal__header">
+                <h2>Issue Book</h2>
+                <button class="modal__close" id="closeIssueModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="modal__form" id="issueForm">
+                <div class="form-group">
+                    <label for="issueUserId">Select User *</label>
+                    <select id="issueUserId" required>
+                        <option value="">Choose a user...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueBookId">Select Book *</label>
+                    <select id="issueBookId" required>
+                        <option value="">Choose a book...</option>
+                    </select>
+                </div>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--ghost" id="cancelIssueModal">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="issueSubmitBtn">Issue Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal modal--wide">
+            <div class="modal__header">
+                <h2 id="historyModalTitle">Borrow History</h2>
+                <button class="modal__close" id="closeHistoryModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal__body" id="historyContent">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
